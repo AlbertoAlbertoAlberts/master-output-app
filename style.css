@@ -1,0 +1,50 @@
+/* Shared by index.html and privacy.html. The colours at the top are those of the App Store pictures. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: #c9ccd1; font: 17px/1.55 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
+body::before { content: ""; position: absolute; inset: 0 0 auto; height: 760px; z-index: -1;
+  background: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.62) 45%, #000), linear-gradient(90deg, #c9483a, #c97a1d 20%, #8a9a2c 38%, #1f9a68 56%, #2673c4 76%, #7a4fd0); }
+.wide { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { color: #fff; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.04; letter-spacing: -.028em; font-weight: 650; }
+h2 { font-size: 34px; line-height: 1.15; letter-spacing: -.022em; font-weight: 650; }
+h3 { font-size: 18px; line-height: 1.35; font-weight: 600; }
+p { margin: 0; }
+a { color: #ff9f45; text-underline-offset: 3px; }
+a:focus-visible, .phones:focus-visible { outline: 2px solid #ff9f45; outline-offset: 4px; border-radius: 4px; }
+
+/* Front page */
+.top { padding-top: 88px; padding-bottom: 64px; }
+.top p { max-width: 34em; margin-top: 20px; font-size: 21px; line-height: 1.45; color: #fff; text-wrap: pretty; }
+.top .soon { font-size: 17px; color: rgba(255,255,255,.78); margin-top: 12px; }
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+figure { margin: 0; }
+.phones img { display: block; width: 100%; height: auto; padding: 1.8%; background: #000; border-radius: 14.4% / 6.7%; box-shadow: 0 0 0 1.5px #5b5e66; }
+figcaption { padding-top: 24px; }
+figcaption p { margin-top: 6px; font-size: 16px; line-height: 1.5; }
+.help { padding-top: 120px; padding-bottom: 96px; }
+.help dl { margin: 40px 0 0; display: grid; grid-template-columns: 1fr 1.7fr; gap: 28px 48px; }
+.help dt { color: #fff; font-weight: 600; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+.help dd { margin: 0; max-width: 36em; }
+footer { padding-bottom: 72px; }
+
+/* Privacy policy: less colour, because it is all reading. */
+body.reading::before { height: 300px; }
+.text { max-width: 668px; margin: 0 auto; padding: 72px 24px 96px; }
+.text h1 { font-size: clamp(36px, 6vw, 52px); margin: 20px 0 44px; }
+.text h2 { font-size: 20px; letter-spacing: -.01em; margin: 34px 0 6px; }
+.text p + p { margin-top: 10px; }
+.text .home { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-weight: 600; text-decoration: none; }
+.text .home:hover { text-decoration: underline; }
+.text .home img { width: 36px; height: 36px; border-radius: 22.5%; }
+
+@media (max-width: 900px) {
+  .top { padding-top: 64px; padding-bottom: 44px; }
+  .top p { font-size: 19px; }
+  /* The four phones sit in one row that is swiped sideways. */
+  .phones { grid-template-columns: repeat(4, min(68vw, 290px)); gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 24px; padding-top: 2px; padding-bottom: 8px; scrollbar-width: none; }
+  .phones::-webkit-scrollbar { display: none; }
+  .phones figure { scroll-snap-align: start; }
+  .help { padding-top: 80px; padding-bottom: 72px; }
+  .help dl { grid-template-columns: 1fr; gap: 6px; margin-top: 28px; }
+  .help dd { margin-bottom: 22px; }
+}
